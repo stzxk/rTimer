@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rTimer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Dongle&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <h1 class="logo no-select">rTimer</h1>
+
+    <h2 id="scramble" class="no-select">
+        <!-- Scramble will be dynamically populated here -->
+         Generating scramble...
+    </h2>
+
+    <div id="timer" class="no-select">0.0</div>
+
+    <section id="solve-history" class="section-list">
+        <h3 class="section-title no-select">Solve History:</h3>
+        <ol id="solve-list" class="list">
+            <!-- Solve history will be dynamically populated here -->
+        </ol>
+    </section>
+    
+    <script type='module' src="script.js" defer></script>
+</body>
+</html>
