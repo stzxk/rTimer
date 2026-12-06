@@ -8,20 +8,52 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Cal+Sans&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Cal+Sans&family=Sono:wght,MONO@200..800,1&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.cubing.net/v0/js/scramble-display" type="module"></script>
     
 </head>
 <body>
-    <!-- Navigation WIP
+    
     <nav>
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Solves</a></li>
-            <li><a href="#">Settings</a></li>
+        <ul class = 'navList'>
+            <li><a href="index.html" class="logo" class="navLogo">rTimer</a></li>
+            <li class="navSettings">
+                <button id="navSettingsLink">
+                    <img src = ../icons/settingsIcon.svg alt="Settings" class="settingsImg">
+                </button>
+            </li>
+            <!-- About WIP 
+            <li class="navAbout">
+                <a href="about.html" id="navAboutLink">
+                    <img src = ../icons/questionIcon.svg alt="About" class="aboutImg">
+                </a>
+            </li>
+            -->
         </ul>
     </nav>
-    -->
-    <h1 class="logo no-select">rTimer</h1>
+    
+    <dialog id="settingsMenu" >
+        <section id="settingsHeader">
+            <h2 id="settingsTitle" class="no-select">Settings</h2>
+            <button id="settingsClose">X</button>
+        </section>
+        
+        <section class="settingsSection">
+            <label for="inspectionToggle" class="settingsText no-select">Inspection Mode</label>
+            <input type="checkbox" class="settingsCheckbox" id="inspectionToggle">
+        </section>
+
+        <section class="settingsSection">
+            <label for="solveHistoryToggle" class="settingsText no-select">Solve History</label>
+            <input type="checkbox" class="settingsCheckbox" id="solveHistoryToggle" checked>
+        </section>
+
+        <section class="settingsSection">
+            <label for="scramble3dToggle" class="settingsText no-select">3D Scramble</label>
+            <input type="checkbox" class="settingsCheckbox" id="scramble3dToggle" checked>
+        </section>
+        
+    </dialog>
 
     <h2 id="scramble" class="no-select">
         <!-- Scramble will be dynamically populated here -->
@@ -29,14 +61,20 @@
     </h2>
 
     <div id="timer" class="no-select">0.0</div>
-
-    <section id="solve-history" class="section-list">
-        <h3 class="section-title no-select">Solve History:</h3>
-        <ol id="solve-list" class="list">
-            <!-- Solve history will be dynamically populated here -->
-        </ol>
-    </section>
+    <div id="tools">
+        <section id="solve-history" class="section-list">
+            <h3 class="section-title no-select">Solve History</h3>
+            <ol id="solve-list" class="list">
+                <!-- Solve history will be dynamically populated here -->
+            </ol>
+        </section>
+        <section id ='scramble3dSection' >
+            <scramble-display scramble="" visualization="3D" id="3dScramble"></scramble-display>
+        </section>
+    </div>
     
+    
+
     <script type='module' src="script.js" defer></script>
 </body>
 </html>

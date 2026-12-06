@@ -1,10 +1,11 @@
 * {
     box-sizing: border-box;
-    margin: 5px;
+    
     /*
     border: #FF312E 1px solid;
     */
     text-shadow: 0px 0px 10px #00000086;
+    
 }
 
 html, body {
@@ -17,59 +18,218 @@ body {
     background-color: #000103ea;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+
+nav {
+    background-color: transparent;
+    border-bottom: 2px solid;
+    border-color: #FF312E;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 15px;
+    height: 60px;
+    width: 100%;
+    z-index: 2000;
+}
+
+
+
+.navList {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    
+}
+
+.navSettings {
+    overflow: hidden;
+}
+
+.settingsImg {
+    width: 40px;
+    height: 40px;
+    filter: invert(28%) sepia(98%) saturate(2650%) hue-rotate(-23deg) brightness(96%) contrast(105%);
 }
 
 .logo {
-    text-align: center;
-    font-size: 3em;
+    font-size: 2em;
     font-family: 'Cal Sans', Helvetica, sans-serif;
     font-weight: 400;
     color: #FF312E;
-    padding: 0px;
-    margin: 0px;
 }
 
 #timer {
     position: fixed;
     top: 50%;
     left: 50%;
+    
     transform: translate(-50%, -50%);
     padding-bottom: 10%;
     z-index: 1000;
-    font-size: 10em;
+    font-size: 6em;
     font-family: 'Unbounded', Helvetica, sans-serif;
     font-weight: bolder;
     color: white;
-    
-    
     font-variant-numeric: tabular-nums;
 }
 
+#navSettingsLink {
+    background-color: transparent;
+    border: transparent;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
 
+#navSettingsLink:hover {
+    scale: 1.1;
+    filter: brightness(2) drop-shadow(0px 0px 8px rgba(0, 0, 0, 1));;
+    
+}
 
 #scramble {
     text-align: center;
-    font-size: 3em;
+    font-size: 2.5em;
     font-family: 'Arimo', Helvetica, sans-serif;
     font-weight: 400;
     color: #FFFFFA;
 }
 
+#settingsMenu {
+    background-color: #1A1A1A;
+    width: 400px;
+    border-radius: 20px;
+    padding: 20px;
+    z-index: 2000;
+    box-shadow: 0px 0px 20px #00000086;
+    padding-top: 12px;
+    margin: auto;
+    border: none;
+    z-index: 1999;
+    
+}
+
+#settingsMenu::backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); /* Safari support */
+  background-color: rgba(0, 0, 0, 0.35); /* Dark tint for contrast */
+
+}
+
+#settingsTitle {
+    color:#FF312E;
+    font-family: 'Arimo', Helvetica, sans-serif;
+    font-weight: bolder;
+    text-decoration: underline;
+    margin: 0;
+    font-size: 2rem;
+}
+
+#settingsClose {
+    color:#FF312E;
+    background-color: transparent;
+    border: transparent;
+    font-family: 'Sono', Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 1.7rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin-right: 1px;
+}
+
+#settingsClose:hover {
+    scale: 1.3;
+    color: hsl(1, 100%, 65%);
+}
+
+.settingsText {
+    font-size: 1.2em;
+    font-family: 'Arimo', Helvetica, sans-serif;
+    font-weight: 400;
+    color: #FFFFFA;
+    margin: 0;
+    cursor: pointer;
+}
+
+.settingsSection {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#settingsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.settingsCheckbox {
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background-color: black;
+    border: 2px solid #ffffff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    
+}
+
+.settingsCheckbox:checked {
+    background-color: #FF312E;
+    scale: 1.1;
+}
+
+.settingsCheckbox:hover {
+    border-color: #FF312E;
+}
+
+#tools {
+    margin-top: auto;          /* Pushes the entire wrapper to the bottom of the page */
+    display: flex;             /* Places the 2 containers side-by-side */
+    justify-content: center;   /* Centers them horizontally */
+    align-items: flex-end;;       /* Centers them vertically with each other (Y-axis) */
+    gap: 20px;                 /* Space between the 2 containers */
+    padding: 0 20px 20px 20px; /* Breathing room from bottom and screen edges */
+}
+
+#scramble3dSection {
+    position: relative;
+    top: 20px;
+}
+
 .section-title {
     text-align: left;
-    font-size: 2em;
-    font-family: Helvetica, sans-serif;
-    font-weight: bold;
+    font-size: 1.5em;
+    font-family: 'Arimo', Helvetica, sans-serif;
+    font-weight: bolder;
     text-decoration: underline;
     color: #f6d43b;
+    margin: 5px;
 }
 
 .list {
     list-style-type: decimal;
     padding: 10;
     margin: 0;
-    font-size: 1.5em;
-    font-family: Helvetica, sans-serif;
+    font-size: 1.2em;
+    font-family: 'Arimo', Helvetica, sans-serif;
+    font-weight: 400;
     font-style: italic;
     color: #FFFFFA;
 }
@@ -79,16 +239,11 @@ body {
     margin: 0px;
     background-color: #1A1A1A;
     border-radius: 20px;
-    width: 80%;
-    max-width: 600px;
-    max-height: 220px;
+    width: 600px;
+    height: 220px;
     overflow: auto;
-    margin-left: auto;
-    margin-right: auto;
     scrollbar-gutter: stable;
     box-shadow: 0px 0px 20px #00000086;
-    margin-top: auto;
-    margin-bottom: 20px;
 }
 
 .section-list::-webkit-scrollbar {
@@ -118,3 +273,11 @@ body {
     -ms-user-select: none;     /* IE 10 and IE 11 */
     user-select: none;         /* Standard syntax */
   }
+
+  .blurred {
+    filter: opacity(0.5) blur(8px);
+  }
+
+  .hidden {
+    display: none;
+}

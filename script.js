@@ -5,11 +5,20 @@ let scrambleE = document.getElementById("scramble"); //scrambleE = scramble elem
 let timerE = document.getElementById("timer"); //timerE = timer element
 let solveListE = document.getElementById("solve-list"); //solveListE = solve list element
 let solveHistorySectionE = document.getElementById("solve-history"); //solveHistorySectionE = solve history section element
+let scramblePreviewE = document.getElementById('3dScramble');
+let settingsE = document.getElementById('navSettingsLink');
+let settingsMenuE = document.getElementById('settingsMenu');
+let settingsCloseE = document.getElementById('settingsClose');
+let inspectionModeToggleE = document.getElementById('inspectionToggle');
+let solveHistoryToggleE = document.getElementById('solveHistoryToggle');
+let scramble3dToggleE = document.getElementById('scramble3dToggle');
+
 
 //vars
 let isRunning = false;
 let timer = null;
 let inspectTimer = null;
+let timerTime;
 let startTime = 0;
 let startTimeInspection = 0;
 let elapsedTime = 0;
@@ -23,22 +32,73 @@ let keydownStop = false;
 // (less than 1 second)
 let preventStart = true;
 let timeoutId = null;
-let inspectionMode = true;
 let inspecting = false;
+let inspectionMode = false;
 let currentColor = "#ffffff"; //default color of timer text
+let inspectDNF = false;
+let inspectPlusTwo = false;
 
 // Generate a random scramble
 let generateScramble = async () => {
     const scramble = await randomScrambleForEvent("333");
     scrambleE.textContent = scramble;
+    scramblePreviewE.setAttribute('scramble', scramble);
 }
+
+// Blurs/unblurs all elements during solve/inspection
+let blurScreen = (isEnabled, elementNoBlur) => {
+    if (isEnabled) {
+        document.querySelectorAll("body *").forEach(element => {
+            if (element.id !== elementNoBlur) {
+                element.classList.add("blurred");
+            }
+        });
+    }
+    else {
+        document.querySelectorAll("body *").forEach(element => {
+            if (element.id !== elementNoBlur) {
+                element.classList.remove("blurred");
+            }
+        });
+    }
+}
+
+settingsE.addEventListener('click', (event) => {
+    settingsMenuE.showModal();
+});
+
+settingsCloseE.addEventListener('click', (event) => {
+    settingsMenuE.close();
+});
+
+
+
+inspectionModeToggleE.addEventListener('change', (event) => {
+    inspectionMode = (inspectionModeToggleE.checked);
+});
+
+solveHistoryToggleE.addEventListener('change', (event) => {
+    solveHistorySectionE.hidden = !(solveHistoryToggleE.checked);
+});
+
+scramble3dToggleE.addEventListener('change', (event) => {
+    if (!(scramble3dToggleE.checked)) {
+        scramblePreviewE.classList.add("hidden");
+    }
+    else {
+        scramblePreviewE.classList.remove("hidden");
+    }
+    
+    
+});
 
 generateScramble();
 
 
+
 let start = () => {
     // Start the timer
-    
+    elapsedTimeInspect = 0;
     if(!isRunning) {
         isRunning = true;
         startTime = Date.now() - elapsedTime;
@@ -56,12 +116,18 @@ let update = () => {
 let updateInspection = () => {
     const currentTime = Date.now();
     elapsedTimeInspect = (currentTime - startTimeInspection);
-    timerE.textContent = 15-(elapsedTimeInspect / 1000).toFixed(0);
-    
-    if(timerE.textContent == 0 && !isRunning) {
-        clearInterval(inspectTimer);
-        elapsedTimeInspect = 0;
-        start();
+    timerTime = 15-(elapsedTimeInspect / 1000).toFixed(0);
+    if(timerTime > 0) {
+        timerE.textContent = timerTime;
+    }
+    else if(timerTime === 0 && !isRunning) {
+        timerE.textContent = '+2';
+        inspectPlusTwo = true;
+    }
+    else if(timerTime===-2 && !isRunning){
+        timerE.textContent = 'DNF';
+        inspectDNF = true;
+        inspectPlusTwo = false;
     }
 }
 
@@ -75,6 +141,7 @@ document.body.addEventListener("keydown", (event) => {
             clearInterval(timer);
             timerE.textContent = (elapsedTime / 1000).toFixed(2);
             // Add the elapsed time to the solve history
+            
             const li = document.createElement("li");
             li.textContent = (elapsedTime / 1000).toFixed(2);
             solveListE.appendChild(li);
@@ -89,16 +156,19 @@ document.body.addEventListener("keydown", (event) => {
             solveHistorySectionE.hidden = false;
             scrambleE.textContent = 'Generating scramble...';
             generateScramble();
+            blurScreen(false);
             inspecting=false;
+            inspectPlusTwo = false;
+            inspectDNF = false;
         }
         else if (!isRunning && !keydownStop && !event.repeat) {
             timerE.style.color = "#f63b3b";
             
             timeoutId = setTimeout(() => {
-                timerE.textContent = "0.0";
+                //timerE.textContent = "0.0";
                 timerE.style.color = "green";
                 preventStart = false;
-                clearInterval(inspectTimer);
+                //clearInterval(inspectTimer);
                 elapsedTimeInspect = 0;
                 
             }, 500); //.5 seconds to start the timer after holding down spacebar
@@ -129,16 +199,19 @@ document.body.addEventListener("keyup", (event) => {
                 inspectTimer=setInterval(updateInspection, 1000);
                 preventStart = true;
                 clearTimeout(timeoutId);
-                scrambleE.hidden = true;
-                solveHistorySectionE.hidden = true;
+            blurScreen(true, 'timer');
+                //scrambleE.hidden = true;
+                //solveHistorySectionE.hidden = true;
                 
             }
             else {
                 timerE.style.color = "#ffffff";
                 currentColor = timerE.style.color;
+                clearInterval(inspectTimer);
                 start();
-                scrambleE.hidden = true;
-                solveHistorySectionE.hidden = true;
+                blurScreen(true, 'timer');
+                //scrambleE.hidden = true;
+                //solveHistorySectionE.hidden = true;
                 
             }
         
@@ -147,3 +220,6 @@ document.body.addEventListener("keyup", (event) => {
     }
 
 });
+
+
+
